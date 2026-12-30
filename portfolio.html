@@ -5,12 +5,16 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
 <style>
 /* Layout : en-tête, carte des compétences filtrable, projets reliés */
-:root{--bg:#f4f6fb;--card:#fff;--fg:#141a2e;--mute:#56607a;--line:#d9deea;--accent:#2f9f6b;--soft:#e8ecfd;--on:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f231b;--card:#181e33;--fg:#e9ecf6;--mute:#a2abc4;--line:#2c344f;--accent:#8effaa;--soft:#232c52;--on:#0f1323;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1323;--card:#181e33;--fg:#e9ecf6;--mute:#a2abc4;--line:#2c344f;--accent:#8effa8;--soft:#232c52;--on:#0f1323;color-scheme:dark}
+:root{--bg:#f4f6fb;--card:#fff;--fg:#141a2e;--mute:#56607a;--line:#d9deea;--accent:#145c0c;--soft:#e8ecfd;--on:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1323;--card:#181e33;--fg:#e9ecf6;--mute:#a2abc4;--line:#2c344f;--accent:#7061e6;--soft:#232c52;--on:#0f2319;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1323;--card:#181e33;--fg:#e9ecf6;--mute:#a2abc4;--line:#2c344f;--accent:#8ea0ff;--soft:#232c52;--on:#0f1323;color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font:15px/1.6 Inter,system-ui,sans-serif}
 main{max-width:920px;margin:auto;padding-block:40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);display:block;margin-bottom:16px}
+/* Arrière-plan animé (GIF) avec voile pour garder le texte lisible */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("https://media.giphy.com/media/tL5HmgfZi0Qow/giphy.gif") center/cover no-repeat}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg);opacity:.85}
+@media (prefers-reduced-motion:reduce){body::before{display:none}}
 h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.2;margin:0}
 h1{font-size:clamp(2rem,6vw,3.2rem)}
 h2{font-size:1.4rem;margin:40px 0 14px}
@@ -31,10 +35,10 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <main>
     <img class="avatar" src="https://avatars.githubusercontent.com/u/130935228?s=240&v=4" onerror="this.hidden=true" alt="Photo d'Oussama Saidani" width="120" height="120">
-<h1>Oussama Saidani</h1>
+<h1><strong > Oussama</strong> Saidani</h1>
 <p class="lead">Étudiant en dernière année d'ingénierie informatique à ESPRIT. Je recherche un stage PFE en développement full-stack à partir de début 2027, avec un intérêt pour l'intégration de l'IA et l'UX design.</p>
 <div class="contact"><span>oussama.saidani@esprit.tn</span><a href="https://github.com/garoka">github.com/garoka</a><a href="https://linkedin.com/in/oussama-saidani-74572b2b5">LinkedIn</a></div>
-<h2>Compétences</h2>
+<h2><strong>Compétences</strong></h2>
 <div class="row" id="filters"></div>
 <p id="status" aria-live="polite">Touchez une compétence pour voir les projets qui l'utilisent.</p>
 <div class="grid" id="skills"></div>
@@ -49,7 +53,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </div>
 </main>
 <script>
-const cats={"Front-end":["Angular","React"],"Back-end":["Spring Boot","NestJS","Node.js","Symfony","Laravel","django"],"IA et données":["Intégration de l'IA","Machine Learning","NLP","Python","MySQL","Doctrine"],"UX et design":["UX design","Photoshop","Illustrator","After Effects","Figma"],"DevOps et tests":["Docker","Kubernetes","Jenkins","SonarQube","Grafana","Postman","prometheus"],"Langages et autres":["Java","PHP","C","C++","python","html","css"]};
+const cats={"Front-end":["Angular","React"],"Back-end":["Spring Boot","NestJS","Node.js","Symfony","Laravel","django"],"IA et données":["Intégration de l'IA","Machine Learning","NLP","Python","MySQL","Doctrine"],"UX et design":["UX design","Photoshop","Illustrator","After Effects","Figma"],"DevOps et tests":["Docker","Kubernetes","Jenkins","SonarQube","Grafana","Postman","Prometheus"],"Langages et autres":["Java","PHP","C","C++","C#","Python","Html","Css"]};
 const projects=[["HEAL-HealthHub","Plateforme hospitalière en microservices.",["Angular","Spring Boot","NestJS","Keycloak","RabbitMQ","Docker","Microservices","Eureka"]],["Gestion des missions de livraison","Chauffeurs, véhicules et missions, avec authentification.",["Angular","Spring Boot","MySQL","Keycloak","Postman"]],["ByteBattle","Défis de programmation, batailles en temps réel, tournois et chat vocal.",["JavaScript"]],["Classification par Machine Learning","Application web avec classification automatique, 2024.",["React","NestJS","Python","Machine Learning","Intégration de l'IA"]],["Détection de questions (NLP)","Identifie le type d'une question technique et son langage, 2023.",["Python","NLP","Machine Learning"]],["Sportify","Application web Symfony, 2024.",["Symfony","PHP","Doctrine","MySQL"]],["Application web Laravel","Application web avec le framework Laravel.",["Laravel","PHP"]],["Projets académiques","Application desktop, jeu 2D, site artistique, projet Java.",["C++","Qt","Java"]]];
 const $=id=>document.getElementById(id);
 let cat="Tout",skill=null;
